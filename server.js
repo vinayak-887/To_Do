@@ -1,0 +1,38 @@
+const express = require("express")
+const path = require("path")
+const app = express()
+const PORT = process.env.PORT || 3000
+
+let tasks = []
+app.use(express.json())
+app.use(express.static(path.join(__dirname, 'public')))
+
+app.get('/tasks', (req, res) => {
+    res.json(tasks)
+})
+// POST /tasks
+// Body: { text: string, required }
+// Success: 201 + the new task { id, text, done }
+// Failure: 400 + { error: "text is required" }
+
+app.post('/tasks', (req, res) => {
+    const text_ = req.body?.text // shorthand for req.body !== null && req.body !== undefined ? req.body.text : undefined
+
+    if(typeof text_ !== 'string' || text_.trim() === ''){
+        return res.status(400).json({error: "Text is required.."}) // return important; prevents the server from crashing
+    } 
+    
+    const newTask = {
+        id: Date.now(),
+        text: text_.trim(),
+        done: false
+    }
+
+    tasks.push(newTask)
+
+    res.status(201).json({ok: true, newTask: newTask})
+})
+
+app.listen(PORT, () => {
+    console.log(`❤️  User Connected: http://localhost:${PORT}`)
+})
