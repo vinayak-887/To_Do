@@ -42,6 +42,24 @@ app.delete('/tasks/:id', (req, res) => {
     res.status(200).json({ok: true})
 })
 
+app.put('/tasks/:id', (req, res) => {
+    const id = req.params.id
+    const done = req.body?.done
+
+    if(typeof done !== "boolean"){
+        return res.status(400).json({error: "Invalid Operation - done must be true/false.."})
+    }
+
+    const task = tasks.find((task) => task.id === id)
+    if(task === undefined){
+        return res.status(404).json({error: "Invalid Message ID.."})
+    }
+
+    task.done = done
+
+    res.status(200).json({ok: true})
+})
+
 app.listen(PORT, () => {
     console.log(`❤️  User Connected: http://localhost:${PORT}`)
 })
