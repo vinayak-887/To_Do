@@ -1,7 +1,22 @@
+# Dependencies
 node_modules/
+
+# Secrets and local settings
 .env
+
+# Database files (SQLite also creates extra files beside the database)
+db/
 *.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# macOS
 .DS_Store
+
+# Tool folders on your machine
 .claude/settings.local.json
 .rederive/
 data/
