@@ -12,6 +12,11 @@ app.get('/tasks', (req, res) => {
     res.json(tasks)
 })
 
+// POST /tasks
+// Body: { text: string, required }
+// Success: 201 + the new task { id, text, done }
+// Failure: 400 + { error: "text is required" }
+
 app.post('/tasks', (req, res) => {
     const text_ = req.body?.text // shorthand for req.body !== null && req.body !== undefined ? req.body.text : undefined
 
