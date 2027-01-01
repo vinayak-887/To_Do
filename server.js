@@ -5,7 +5,8 @@ const PORT = process.env.PORT || 3000
 const db = require("./db")
 
 let tasks = []
-const getTaskStatement = db.prepare("SELECT id, text, done FROM tasks")
+const getTaskStatement = db.prepare("SELECT * FROM tasks")
+const postTaskStatement = db.prepare("INSERT INTO tasks (id, text, done) VALUES (?, ?, ?)")
 app.use(express.json())
 app.use(express.static(path.join(__dirname, 'public')))
 
@@ -40,7 +41,7 @@ app.post('/tasks', (req, res) => {
         done: false
     }
 
-    tasks.push(newTask)
+    postTaskStatement.run(newTask.id, newTask.text, newTask.done ? 1 : 0)
 
     res.status(201).json({ok: true, newTask: newTask})
 })
