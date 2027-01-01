@@ -1,4 +1,3 @@
-const { error } = require("console")
 const express = require("express")
 const path = require("path")
 const app = express()
@@ -6,11 +5,21 @@ const PORT = process.env.PORT || 3000
 const db = require("./db")
 
 let tasks = []
+const getTaskStatement = db.prepare("SELECT id, text, done FROM tasks")
 app.use(express.json())
 app.use(express.static(path.join(__dirname, 'public')))
 
 app.get('/tasks', (req, res) => {
-    res.json(tasks)
+    const rows = getTaskStatement.all().map(obj => {
+        if(obj.done === 0){
+            obj.done = false
+        } else {
+            obj.done = true
+        }
+        return obj
+    })
+
+    res.json(rows)
 })
 
 // POST /tasks
